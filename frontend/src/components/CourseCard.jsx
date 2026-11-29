@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, FileText, Users } from 'lucide-react';
 
 const CourseCard = ({ course, action }) => (
-  <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+  <div className="course-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
     <div>
       <div className="mb-3 flex items-center justify-between gap-2">
         <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">

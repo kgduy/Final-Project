@@ -25,3 +25,6 @@ backend/uploads/*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Exported report PDF
+PhungKhanhDuy_1822041439_BaoCaoCuoiKy.pdf

@@ -15,9 +15,9 @@ import TeacherDashboardPage from './pages/teacher/TeacherDashboardPage';
 const App = () => (
   <AuthProvider>
     <BrowserRouter>
-      <div className="min-h-screen bg-slate-50">
+      <div className="app-shell min-h-screen">
         <Navbar />
-        <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="app-main mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />

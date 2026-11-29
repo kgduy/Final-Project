@@ -2,7 +2,471 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  font-family: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  color: #183c33;
+  background: #f4fbf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --mint-25: #f8fdfb;
+  --mint-50: #effaf5;
+  --mint-100: #dcf5e9;
+  --mint-200: #bee9d7;
+  --mint-500: #25a987;
+  --mint-600: #13866e;
+  --mint-700: #0d705d;
+  --ink-900: #183c33;
+  --ink-700: #405e54;
+  --line: #dceee6;
+  --shadow-soft: 0 10px 28px rgba(31, 112, 87, 0.08),
+    0 2px 6px rgba(27, 85, 68, 0.05);
+  --shadow-raised: 0 20px 42px rgba(24, 111, 84, 0.14),
+    0 6px 14px rgba(29, 92, 73, 0.08);
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background: #f4fbf8;
+}
+
 body {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink-900);
+  background:
+    radial-gradient(ellipse at 9% 8%, rgba(181, 235, 214, 0.34), transparent 27rem),
+    radial-gradient(ellipse at 91% 18%, rgba(210, 244, 230, 0.42), transparent 30rem),
+    linear-gradient(180deg, #f6fcf9 0%, #f2faf6 54%, #f8fcfa 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 180ms ease;
+}
+
+button,
+a[href] {
+  transform-style: preserve-3d;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+a[class*='rounded']:hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active,
+a[href]:active {
+  transform: translateY(1px) scale(0.985);
+  filter: saturate(0.92);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(37, 169, 135, 0.32);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  border-color: var(--line);
+  border-radius: 15px;
+  color: var(--ink-900);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: inset 0 1px 2px rgba(30, 85, 68, 0.035);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #93a79e;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--mint-500) !important;
+  box-shadow: 0 0 0 4px rgba(37, 169, 135, 0.14) !important;
+}
+
+/* Mint and white theme for the existing Tailwind palette. */
+[class~='bg-slate-50'] {
+  background-color: var(--mint-25) !important;
+}
+
+[class~='bg-slate-100'] {
+  background-color: #edf6f1 !important;
+}
+
+[class~='bg-indigo-50'],
+[class~='hover:bg-indigo-50']:hover {
+  background-color: var(--mint-50) !important;
+}
+
+[class~='bg-indigo-100'],
+[class~='hover:bg-indigo-100']:hover {
+  background-color: var(--mint-100) !important;
+}
+
+[class~='bg-indigo-600'],
+[class~='bg-amber-400'] {
+  background-color: var(--mint-600) !important;
+}
+
+[class~='bg-amber-400'] {
+  color: #ffffff !important;
+}
+
+[class~='bg-indigo-700']:hover,
+[class~='hover:bg-indigo-700']:hover,
+[class~='hover:bg-amber-300']:hover {
+  background-color: var(--mint-700) !important;
+}
+
+[class~='text-indigo-100'] {
+  color: #e1fff3 !important;
+}
+
+[class~='text-indigo-500'],
+[class~='text-indigo-600'],
+[class~='text-indigo-700'],
+[class~='text-indigo-900'],
+[class~='hover:text-indigo-600']:hover,
+[class~='hover:text-indigo-700']:hover {
+  color: var(--mint-700) !important;
+}
+
+[class~='border-indigo-100'],
+[class~='border-indigo-200'],
+[class~='border-indigo-500'],
+[class~='border-indigo-600'] {
+  border-color: var(--mint-200) !important;
+}
+
+[class~='focus:border-indigo-500']:focus {
+  border-color: var(--mint-500) !important;
+}
+
+[class~='ring-indigo-100'],
+[class~='focus:ring-indigo-100']:focus,
+[class~='focus:ring-indigo-300']:focus {
+  --tw-ring-color: rgba(37, 169, 135, 0.2) !important;
+}
+
+[class~='bg-emerald-50'],
+[class~='hover:bg-emerald-100']:hover {
+  background-color: #e8f8f0 !important;
+}
+
+[class~='bg-emerald-600'] {
+  background-color: #16866e !important;
+}
+
+[class~='hover:bg-emerald-700']:hover {
+  background-color: #0d705d !important;
+}
+
+[class~='text-emerald-600'],
+[class~='text-emerald-700'],
+[class~='text-emerald-800'] {
+  color: #14755f !important;
+}
+
+[class~='border-emerald-200'] {
+  border-color: #bfe8d5 !important;
+}
+
+[class~='border-slate-100'],
+[class~='border-slate-200'],
+[class~='border-slate-300'] {
+  border-color: var(--line) !important;
+}
+
+[class~='text-slate-900'] {
+  color: #183c33 !important;
+}
+
+[class~='text-slate-800'] {
+  color: #2c4c41 !important;
+}
+
+[class~='text-slate-700'] {
+  color: #405e54 !important;
+}
+
+[class~='text-slate-600'] {
+  color: #5d756a !important;
+}
+
+[class~='text-slate-500'] {
+  color: #748a80 !important;
+}
+
+[class~='text-slate-400'] {
+  color: #8ea49a !important;
+}
+
+[class~='hover:bg-slate-50']:hover {
+  background-color: #f3faf6 !important;
+}
+
+[class~='hover:bg-slate-100']:hover {
+  background-color: #e9f5ef !important;
+}
+
+[class~='hover:text-slate-800']:hover,
+[class~='hover:text-slate-900']:hover {
+  color: #183c33 !important;
+}
+
+/* Soft 3D elevation and rounder surfaces. */
+[class~='rounded-lg'] {
+  border-radius: 14px !important;
+}
+
+[class~='rounded-xl'] {
+  border-radius: 18px !important;
+}
+
+[class~='rounded-2xl'] {
+  border-radius: 25px !important;
+}
+
+[class~='rounded-3xl'] {
+  border-radius: 32px !important;
+}
+
+[class~='shadow-sm'] {
+  box-shadow: var(--shadow-soft) !important;
+}
+
+[class~='shadow-md'],
+[class~='hover:shadow-md']:hover {
+  box-shadow: var(--shadow-raised) !important;
+}
+
+[class~='shadow-lg'] {
+  box-shadow: 0 26px 65px rgba(12, 91, 70, 0.24),
+    0 8px 20px rgba(20, 87, 68, 0.14) !important;
+}
+
+[class~='bg-white'][class~='rounded-2xl'][class~='shadow-sm']:not(.course-card) {
+  transition: transform 220ms ease, box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+[class~='bg-white'][class~='rounded-2xl'][class~='shadow-sm']:not(.course-card):hover {
+  box-shadow: var(--shadow-raised) !important;
+  transform: translateY(-2px);
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.app-main {
+  animation: content-arrive 420ms ease both;
+}
+
+.site-header {
+  border-bottom-color: rgba(195, 226, 213, 0.78) !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 8px 26px rgba(34, 100, 78, 0.07);
+}
+
+.brand-emblem {
+  background: linear-gradient(145deg, #47cda7, #147b66) !important;
+  box-shadow: 0 8px 18px rgba(22, 133, 106, 0.27) !important;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.site-header a:first-child:hover .brand-emblem {
+  transform: translateY(-2px) rotate(-5deg);
+  box-shadow: 0 12px 22px rgba(22, 133, 106, 0.32) !important;
+}
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(218, 255, 239, 0.38);
+  background: linear-gradient(128deg, #16876d 0%, #11745f 55%, #0c6253 100%) !important;
+  box-shadow: 0 25px 55px rgba(20, 115, 88, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transform-style: preserve-3d;
+}
+
+.home-hero::before,
+.home-hero::after {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  border: 1px solid rgba(226, 255, 244, 0.2);
+  border-radius: 999px;
+  content: '';
+  pointer-events: none;
+}
+
+.home-hero::before {
+  top: -9rem;
+  right: 6%;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle at 32% 30%, rgba(192, 255, 227, 0.31), rgba(114, 221, 180, 0.06) 58%, transparent 70%);
+  box-shadow: inset -18px -18px 45px rgba(4, 55, 42, 0.12),
+    16px 28px 60px rgba(5, 55, 43, 0.12);
+  animation: float-orb 8s ease-in-out infinite;
+}
+
+.home-hero::after {
+  right: 26%;
+  bottom: -8rem;
+  width: 15rem;
+  height: 15rem;
+  background: radial-gradient(circle at 38% 32%, rgba(210, 255, 238, 0.17), rgba(65, 194, 151, 0.03) 68%, transparent 72%);
+  animation: float-orb 10s ease-in-out -2s infinite reverse;
+}
+
+.home-hero > div,
+.home-hero > form {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero form input {
+  min-height: 50px;
+  border: 1px solid rgba(228, 247, 238, 0.78);
+  box-shadow: 0 7px 18px rgba(6, 53, 41, 0.1);
+}
+
+.home-hero form select,
+.home-hero form button {
+  min-height: 50px;
+}
+
+.course-card {
+  position: relative;
+  border-color: #dceee6 !important;
+  background: linear-gradient(160deg, #ffffff 0%, #fbfefc 100%) !important;
+  box-shadow: 0 10px 25px rgba(31, 112, 87, 0.08),
+    0 2px 7px rgba(27, 85, 68, 0.045) !important;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.course-card:hover {
+  z-index: 1;
+  border-color: #b8e4d1 !important;
+  box-shadow: 0 20px 38px rgba(27, 118, 88, 0.14),
+    0 6px 12px rgba(27, 85, 68, 0.08) !important;
+  transform: translateY(-5px) rotateX(1deg);
+}
+
+.course-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.auth-card {
+  border-color: rgba(215, 237, 226, 0.9) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 24px 64px rgba(29, 105, 79, 0.12),
+    0 5px 14px rgba(31, 87, 68, 0.05) !important;
+  backdrop-filter: blur(12px);
+}
+
+.auth-card:hover {
+  box-shadow: 0 28px 70px rgba(29, 105, 79, 0.15),
+    0 7px 18px rgba(31, 87, 68, 0.07) !important;
+  transform: translateY(-2px);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead[class~='bg-slate-50'] {
+  background-color: #eff9f4 !important;
+}
+
+tbody tr {
+  transition: background-color 180ms ease;
+}
+
+@keyframes content-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-9px, 13px, 18px);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero::before {
+    top: -7rem;
+    right: -8rem;
+    width: 17rem;
+    height: 17rem;
+  }
+
+  .home-hero::after {
+    right: -4rem;
+    bottom: -7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

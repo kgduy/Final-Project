@@ -34,7 +34,7 @@ const RegisterPage = () => {
 
   return (
     <div className="mx-auto max-w-md py-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+      <div className="auth-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
             <UserPlus className="h-6 w-6" />
